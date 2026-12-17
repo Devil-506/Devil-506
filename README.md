@@ -36,6 +36,7 @@ Each result is linked to its implementation and validation report in the corresp
 | Hospital telemetry | [Open dashboard](https://habib-hospital-iot-lab.onrender.com) | [Code](https://github.com/Devil-506/Hospital-IoT-Digital-Twin) |
 | Robotics and control | [Open dashboard](https://habib-biorobotics-lab.onrender.com) | [Code](https://github.com/Devil-506/BioRobotics-Simulator) |
 | Secure telemetry | [Open dashboard](https://habib-medsec-lab.onrender.com) | [Code](https://github.com/Devil-506/MedSec-Lab) |
+| Predictive maintenance | [Open dashboard](https://habib-medpredict-lab.onrender.com) | [Code](https://github.com/Devil-506/MedPredict-Maintenance) |
 
 Render free-tier applications may need time to wake up. All laboratories use synthetic data; do not submit patient information.
 
