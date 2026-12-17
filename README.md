@@ -1,16 +1,39 @@
-## Hi there 👋
+# Habib Lahmar | Biomedical Engineering
 
-<!--
-**Devil-506/Devil-506** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+Final-year engineering student · Innovative Health Technologies (TIS) · ISTMT, Tunis, Tunisia
 
-Here are some ideas to get you started:
+**Génie biomédical · IA appliquée à la santé · Instrumentation · Systèmes embarqués**
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+I develop research and educational prototypes at the intersection of physiological signal processing, medical imaging, connected instrumentation and software engineering.
+
+## Selected engineering projects
+
+| Project | Technical focus | Demonstration / verification |
+|---|---|---|
+| [SafeWatch](https://github.com/Devil-506/safewatch) | Wearable IMU, ESP32, IoT, temporal ML | [Web application](https://safewatch-kcma.vercel.app) · [CI](https://github.com/Devil-506/safewatch/actions) |
+| [DICOM](https://github.com/Devil-506/DICOM) | CT windowing, Hounsfield units, radiograph benchmark | [Web demo](https://dicom-ten.vercel.app) · [CI](https://github.com/Devil-506/DICOM/actions) |
+| [E-Nose Digital Twin](https://github.com/Devil-506/Enose-Digital-Twin-Pro) | Sensor simulation, supervised ML, ESP32 firmware | [Web application](https://enose-pro-web.onrender.com) · [CI](https://github.com/Devil-506/Enose-Digital-Twin-Pro/actions) |
+| [CardioSignal AI](https://github.com/Devil-506/CardioSignal-AI) | ECG filtering, QRS detection, HRV | [Tests and browser demo builds](https://github.com/Devil-506/CardioSignal-AI/actions) |
+| [MOVIX](https://github.com/Devil-506/tp-imagerie) | Radiology quality-control teaching simulator | [CI](https://github.com/Devil-506/tp-imagerie/actions) |
+| [ConnectCare](https://github.com/Devil-506/ai_chatbot_frontend) | React, Socket.IO, educational dialogue interface | [Web demo](https://ai-chatbot-frontend-bay.vercel.app) |
+
+## Additional engineering laboratories
+
+[Hospital IoT](https://github.com/Devil-506/Hospital-IoT-Digital-Twin) · [Medical vision](https://github.com/Devil-506/MedVision-AI) · [Edge AI](https://github.com/Devil-506/EdgeAI-Benchmark-Lab) · [Security](https://github.com/Devil-506/MedSec-Lab) · [Biorobotics](https://github.com/Devil-506/BioRobotics-Simulator) · [Predictive maintenance](https://github.com/Devil-506/MedPredict-Maintenance) · [FHIR interoperability](https://github.com/Devil-506/HealthData-Interoperability)
+
+## Collaborative work and research direction
+
+**UniFix** — university maintenance management, role-based workflows, Node.js and PostgreSQL. Collaborative project with Sarra Bellakhal and Olfa Boutiti; source repositories remain private.
+
+**NeuroGuard (proposed final-year research)** — investigation of intraoperative physiological signals (EEG, ECG, SpO₂ and hemodynamics) and embedded temporal models for monitoring factors associated with postoperative cognitive disorders. Patient-level evaluation, latency benchmarking and specialist review are planned, not completed.
+
+## Engineering evidence and limitations
+
+- Automated tests and reproducible experiments are linked above.
+- SafeWatch rejects incompatible inference features; its original training transformation must be recovered before model predictions are enabled.
+- E-Nose includes simulated data; physical sensor performance requires separate validation.
+- Medical prototypes are educational/research systems, not clinically validated diagnostic devices.
+
+## À propos
+
+Élève ingénieur en dernière année à l’ISTMT, je souhaite approfondir le traitement du signal biomédical, l’intelligence artificielle et les systèmes de santé connectés dans le cadre d’un Master. Mes projets privilégient la reproductibilité, la sécurité des données et l’évaluation expérimentale.
