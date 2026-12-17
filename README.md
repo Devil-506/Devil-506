@@ -14,7 +14,7 @@ I develop research and educational prototypes at the intersection of physiologic
 | [DICOM](https://github.com/Devil-506/DICOM) | CT windowing, Hounsfield units, radiograph benchmark | [Web demo](https://dicom-ten.vercel.app) · [CI](https://github.com/Devil-506/DICOM/actions) |
 | [E-Nose Digital Twin](https://github.com/Devil-506/Enose-Digital-Twin-Pro) | Sensor simulation, supervised ML, ESP32 firmware | [Web application](https://enose-pro-web.onrender.com) · [CI](https://github.com/Devil-506/Enose-Digital-Twin-Pro/actions) |
 | [CardioSignal AI](https://github.com/Devil-506/CardioSignal-AI) | ECG filtering, QRS detection, HRV | [Live ECG laboratory](https://habib-cardiosignal-lab.onrender.com) · [CI](https://github.com/Devil-506/CardioSignal-AI/actions) |
-| [MOVIX](https://github.com/Devil-506/tp-imagerie) | Radiology quality-control teaching simulator | [CI](https://github.com/Devil-506/tp-imagerie/actions) |
+| [MOVIX](https://github.com/Devil-506/tp-imagerie) | Radiology quality-control teaching simulator | [Live laboratory](https://habib-movix-lab.vercel.app) · [CI](https://github.com/Devil-506/tp-imagerie/actions) |
 | [ConnectCare](https://github.com/Devil-506/ai_chatbot_frontend) | React, Socket.IO, educational dialogue interface | [Web demo](https://ai-chatbot-frontend-bay.vercel.app) |
 
 ## Experimental evidence
@@ -28,6 +28,16 @@ I develop research and educational prototypes at the intersection of physiologic
 | Edge inference | INT8 weights 22,079 vs FP32 70,037 bytes; median latency increased | Single CPU trial; not a Raspberry Pi benchmark |
 
 Each result is linked to its implementation and validation report in the corresponding repository. These experiments are not clinical performance claims.
+
+## Cloud-hosted engineering laboratories
+
+| Laboratory | Interactive application | Source |
+|---|---|---|
+| Hospital telemetry | [Open dashboard](https://habib-hospital-iot-lab.onrender.com) | [Code](https://github.com/Devil-506/Hospital-IoT-Digital-Twin) |
+| Robotics and control | [Open dashboard](https://habib-biorobotics-lab.onrender.com) | [Code](https://github.com/Devil-506/BioRobotics-Simulator) |
+| Secure telemetry | [Open dashboard](https://habib-medsec-lab.onrender.com) | [Code](https://github.com/Devil-506/MedSec-Lab) |
+
+Render free-tier applications may need time to wake up. All laboratories use synthetic data; do not submit patient information.
 
 ## Additional engineering laboratories
 
