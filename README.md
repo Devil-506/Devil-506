@@ -13,9 +13,21 @@ I develop research and educational prototypes at the intersection of physiologic
 | [SafeWatch](https://github.com/Devil-506/safewatch) | Wearable IMU, ESP32, IoT, temporal ML | [Web application](https://safewatch-kcma.vercel.app) · [CI](https://github.com/Devil-506/safewatch/actions) |
 | [DICOM](https://github.com/Devil-506/DICOM) | CT windowing, Hounsfield units, radiograph benchmark | [Web demo](https://dicom-ten.vercel.app) · [CI](https://github.com/Devil-506/DICOM/actions) |
 | [E-Nose Digital Twin](https://github.com/Devil-506/Enose-Digital-Twin-Pro) | Sensor simulation, supervised ML, ESP32 firmware | [Web application](https://enose-pro-web.onrender.com) · [CI](https://github.com/Devil-506/Enose-Digital-Twin-Pro/actions) |
-| [CardioSignal AI](https://github.com/Devil-506/CardioSignal-AI) | ECG filtering, QRS detection, HRV | [Tests and browser demo builds](https://github.com/Devil-506/CardioSignal-AI/actions) |
+| [CardioSignal AI](https://github.com/Devil-506/CardioSignal-AI) | ECG filtering, QRS detection, HRV | [Live ECG laboratory](https://habib-cardiosignal-lab.onrender.com) · [CI](https://github.com/Devil-506/CardioSignal-AI/actions) |
 | [MOVIX](https://github.com/Devil-506/tp-imagerie) | Radiology quality-control teaching simulator | [CI](https://github.com/Devil-506/tp-imagerie/actions) |
 | [ConnectCare](https://github.com/Devil-506/ai_chatbot_frontend) | React, Socket.IO, educational dialogue interface | [Web demo](https://ai-chatbot-frontend-bay.vercel.app) |
+
+## Experimental evidence
+
+| Experiment | Observed result | Scope |
+|---|---|---|
+| ECG window sensitivity | 100% to 97.5% balanced accuracy, 20 s vs 8 s | 40 paired synthetic traces per condition |
+| Hospital telemetry | 360/360 injected fault samples detected | 1,440 simulated readings |
+| Replay protection | 1 of 32 concurrent duplicate submissions accepted | Local receiver test |
+| Equipment remaining life | MAE 5.90–7.40 vs constant baseline 26.60–27.38 time steps | Three simulated fleets, device-level holdout |
+| Edge inference | INT8 weights 22,079 vs FP32 70,037 bytes; median latency increased | Single CPU trial; not a Raspberry Pi benchmark |
+
+Each result is linked to its implementation and validation report in the corresponding repository. These experiments are not clinical performance claims.
 
 ## Additional engineering laboratories
 
