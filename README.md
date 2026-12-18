@@ -48,8 +48,8 @@ Filtrage, détection QRS, intervalles RR et variabilité du rythme sur signaux s
 | [BioRobotics Simulator](https://github.com/Devil-506/BioRobotics-Simulator) | Cinématique, PID, logique floue | [Laboratoire](https://habib-biorobotics-lab.onrender.com) |
 | [MedPredict Maintenance](https://github.com/Devil-506/MedPredict-Maintenance) | Maintenance prédictive, RUL | [Laboratoire](https://habib-medpredict-lab.onrender.com) |
 | [MedSec Lab](https://github.com/Devil-506/MedSec-Lab) | Authentification, anti-rejeu | [Laboratoire](https://habib-medsec-lab.onrender.com) |
-| [MedVision AI](https://github.com/Devil-506/MedVision-AI) | Vision et évaluation de modèles | [Tests](https://github.com/Devil-506/MedVision-AI/actions) |
-| [EdgeAI Benchmark Lab](https://github.com/Devil-506/EdgeAI-Benchmark-Lab) | Quantification et latence CPU | [Tests](https://github.com/Devil-506/EdgeAI-Benchmark-Lab/actions) |
+| [MedVision AI](https://github.com/Devil-506/MedVision-AI) | CNN, Grad-CAM, BreastMNIST | [Résultats réels : 60,34 % balanced accuracy](https://github.com/Devil-506/MedVision-AI/blob/main/docs/public-benchmark-2026-12-18.json) |
+| [EdgeAI Benchmark Lab](https://github.com/Devil-506/EdgeAI-Benchmark-Lab) | Quantification et latence CPU | [FP32/INT8 : précision, taille et latence](https://github.com/Devil-506/EdgeAI-Benchmark-Lab/blob/main/docs/public-benchmark-2026-12-18.json) |
 | [HealthData Interoperability](https://github.com/Devil-506/HealthData-Interoperability) | FHIR, échanges de données synthétiques | [Tests](https://github.com/Devil-506/HealthData-Interoperability/actions) |
 | [Recherche documentaire biomédicale](https://github.com/Devil-506/medical-ai-assistant) | TF-IDF, robustesse aux fautes | [Résultats](https://github.com/Devil-506/medical-ai-assistant/blob/main/results.json) |
 | [ConnectCare](https://github.com/Devil-506/ai_chatbot_frontend) | Interface de dialogue, Socket.IO | [Application](https://ai-chatbot-frontend-bay.vercel.app) |
