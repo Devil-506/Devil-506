@@ -15,6 +15,7 @@ I develop research and educational prototypes at the intersection of physiologic
 | [E-Nose Digital Twin](https://github.com/Devil-506/Enose-Digital-Twin-Pro) | Sensor simulation, supervised ML, ESP32 firmware | [Web application](https://enose-pro-web.onrender.com) · [CI](https://github.com/Devil-506/Enose-Digital-Twin-Pro/actions) |
 | [CardioSignal AI](https://github.com/Devil-506/CardioSignal-AI) | ECG filtering, QRS detection, HRV | [Live ECG laboratory](https://habib-cardiosignal-lab.onrender.com) · [CI](https://github.com/Devil-506/CardioSignal-AI/actions) |
 | [MOVIX](https://github.com/Devil-506/tp-imagerie) | Radiology quality-control teaching simulator | [Live laboratory](https://habib-movix-lab.vercel.app) · [CI](https://github.com/Devil-506/tp-imagerie/actions) |
+| [DocAssist](https://github.com/Devil-506/DocAssist) | Local document intelligence, retrieval, source attribution | [Public retrieval lab](https://habib-docassist-lab.vercel.app) · [CI](https://github.com/Devil-506/DocAssist/actions) |
 | [ConnectCare](https://github.com/Devil-506/ai_chatbot_frontend) | React, Socket.IO, educational dialogue interface | [Web demo](https://ai-chatbot-frontend-bay.vercel.app) |
 
 ## Experimental evidence
@@ -53,6 +54,7 @@ Render free-tier applications may need time to wake up. All laboratories use syn
 ## Engineering evidence and limitations
 
 - Automated tests and reproducible experiments are linked above.
+- DocAssist's public sandbox uses deterministic lexical retrieval over sample policies; the full local Ollama application is distinct and not publicly deployed.
 - SafeWatch rejects incompatible inference features; its original training transformation must be recovered before model predictions are enabled.
 - E-Nose includes simulated data; physical sensor performance requires separate validation.
 - Medical prototypes are educational/research systems, not clinically validated diagnostic devices.
