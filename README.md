@@ -35,7 +35,7 @@ Chambre multicapteur simulée, firmware ESP32, extraction de caractéristiques, 
 [Code et protocole](https://github.com/Devil-506/Enose-Digital-Twin-Pro) · [Analyse interactive des erreurs](https://habib-projects-portfolio.vercel.app/labs/capteurs.html) · [Application](https://enose-pro-web.onrender.com) · [Tests](https://github.com/Devil-506/Enose-Digital-Twin-Pro/actions)
 
 ### 05 · CardioSignal AI — Traitement ECG
-Filtrage, détection QRS, intervalles RR et variabilité du rythme. Benchmark annoté MIT-BIH : sensibilité **95,67 %**, valeur prédictive positive **95,59 %** sur 1 224 battements de référence (huit extraits, 16 minutes). [Résultats par enregistrement](https://github.com/Devil-506/CardioSignal-AI/blob/main/docs/recorded-ecg-2026-12-18.json). Évaluation exploratoire, sans validation clinique.
+Filtrage, détection QRS, intervalles RR et variabilité du rythme. Benchmark annoté MIT-BIH : sensibilité **95,67 %**, valeur prédictive positive **95,59 %** sur 1 224 battements de référence (huit extraits, 16 minutes). [Résultats par enregistrement](https://github.com/Devil-506/CardioSignal-AI/blob/main/docs/recorded-ecg-2026-12-18.json). Validation externe sur INCART (15 extraits, 30 minutes) : sensibilité 97,47 %, VPP 93,74 %, F1 95,57 %. [Rapport externe](https://github.com/Devil-506/CardioSignal-AI/blob/main/docs/external-incart-2026-12-18.json). Évaluation algorithmique, sans validation clinique.
 
 [Code](https://github.com/Devil-506/CardioSignal-AI) · [Laboratoire ECG](https://habib-cardiosignal-lab.onrender.com) · [Tests](https://github.com/Devil-506/CardioSignal-AI/actions)
 
@@ -80,6 +80,10 @@ Les applications Render gratuites peuvent nécessiter un démarrage à froid. Le
 - **IA et données :** scikit-learn, Keras, recherche documentaire, Ollama, ChromaDB, SQL.
 - **Instrumentation et embarqué :** ESP32, IMU, MQTT, systèmes connectés, simulation.
 - **Génie logiciel :** React, TypeScript, FastAPI, Node.js, Docker, GitHub Actions, tests automatisés.
+
+## Maintenance et sécurité
+
+[Audit des dépendances (12 manifestes)](https://github.com/Devil-506/Devil-506/actions/runs/50323694545) · [Vérification des corrections ciblées](https://github.com/Devil-506/Devil-506/actions/runs/50324409824). Des avis de sécurité restent à traiter ; ces analyses ne constituent pas une certification de sécurité.
 
 ## Cadre scientifique
 
