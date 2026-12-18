@@ -1,0 +1,144 @@
+name: Portfolio dependency audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/dependency-audit.yml'
+      - 'checks/audit_report.py'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - id: 'docassist-api'
+            repo: 'Devil-506/DocAssist'
+            ref: 'c2be06760245e8b901783a63233d1b34f2659257'
+            path: 'backend/requirements.txt'
+            kind: 'python'
+            python: '3.12'
+          - id: 'docassist-web'
+            repo: 'Devil-506/DocAssist'
+            ref: 'c2be06760245e8b901783a63233d1b34f2659257'
+            path: 'frontend/package-lock.json'
+            kind: 'npm'
+            python: '3.12'
+          - id: 'safewatch-ml'
+            repo: 'Devil-506/safewatch'
+            ref: 'da131957893e111ad90718213c2bbe2ccd74bf2f'
+            path: 'ml-service/requirements.txt'
+            kind: 'python'
+            python: '3.11'
+          - id: 'safewatch-web'
+            repo: 'Devil-506/safewatch'
+            ref: 'da131957893e111ad90718213c2bbe2ccd74bf2f'
+            path: 'frontend/package-lock.json'
+            kind: 'npm'
+            python: '3.12'
+          - id: 'dicom'
+            repo: 'Devil-506/DICOM'
+            ref: '57f6dd1ca5050e356666dd1b49679449465a7ffb'
+            path: 'requirements.txt'
+            kind: 'python'
+            python: '3.12'
+          - id: 'enose'
+            repo: 'Devil-506/Enose-Digital-Twin-Pro'
+            ref: '2eba2ed1aa1ac26b05728dada05e9fd73f1c4b42'
+            path: 'requirements.txt'
+            kind: 'python'
+            python: '3.12'
+          - id: 'cardiosignal'
+            repo: 'Devil-506/CardioSignal-AI'
+            ref: '70a6373f2cb94dcfe923d9b37dd5d6d5af3f2aff'
+            path: 'requirements.txt'
+            kind: 'python'
+            python: '3.12'
+          - id: 'medvision'
+            repo: 'Devil-506/MedVision-AI'
+            ref: 'ad220295d23494a5eb8ccfc159fe064677750c61'
+            path: 'requirements.txt'
+            kind: 'python'
+            python: '3.11'
+          - id: 'edgeai'
+            repo: 'Devil-506/EdgeAI-Benchmark-Lab'
+            ref: '4f56148323dd7f03a9755e9d922c47c1ee11459d'
+            path: 'requirements.txt'
+            kind: 'python'
+            python: '3.11'
+          - id: 'movix'
+            repo: 'Devil-506/tp-imagerie'
+            ref: '022150b0abc584848ba1dd40fe642eca72bc9827'
+            path: 'package-lock.json'
+            kind: 'npm'
+            python: '3.12'
+          - id: 'connectcare-ui'
+            repo: 'Devil-506/ai_chatbot_frontend'
+            ref: '7e14857291a5b6a1529411d4697f1c697fcb43cf'
+            path: 'package-lock.json'
+            kind: 'npm'
+            python: '3.12'
+          - id: 'connectcare-server'
+            repo: 'Devil-506/connect_care_bot'
+            ref: '72714d0b30fffed31328fa04f8d09b93a31d0480'
+            path: 'package-lock.json'
+            kind: 'npm'
+            python: '3.12'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: portfolio
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ matrix.repo }}
+          ref: ${{ matrix.ref }}
+          persist-credentials: false
+          path: target
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        if: matrix.kind == 'npm'
+        with:
+          node-version: '22'
+      - name: Run read-only dependency scan
+        env:
+          AUDIT_KIND: ${{ matrix.kind }}
+          AUDIT_PATH: ${{ matrix.path }}
+          AUDIT_ID: ${{ matrix.id }}
+          AUDIT_REF: ${{ matrix.ref }}
+        run: |
+          mkdir -p evidence
+          status=0
+          if [ "$AUDIT_KIND" = npm ]; then
+            cd "target/$(dirname "$AUDIT_PATH")"
+            npm audit --package-lock-only --ignore-scripts --json > "$GITHUB_WORKSPACE/evidence/all.json" || status=$?
+            printf '%s\n' "$status" > "$GITHUB_WORKSPACE/evidence/all.exit"
+            status=0
+            npm audit --package-lock-only --ignore-scripts --omit=dev --json > "$GITHUB_WORKSPACE/evidence/runtime.json" || status=$?
+            printf '%s\n' "$status" > "$GITHUB_WORKSPACE/evidence/runtime.exit"
+          else
+            python -m pip install pip-audit==2.9.0
+            cd target
+            python -m pip_audit -r "$AUDIT_PATH" --format json --progress-spinner off --output "$GITHUB_WORKSPACE/evidence/all.json" || status=$?
+            printf '%s\n' "$status" > "$GITHUB_WORKSPACE/evidence/all.exit"
+          fi
+      - name: Summarize findings (including incomplete scans)
+        if: always()
+        env:
+          AUDIT_KIND: ${{ matrix.kind }}
+          AUDIT_ID: ${{ matrix.id }}
+          AUDIT_REF: ${{ matrix.ref }}
+        run: python portfolio/checks/audit_report.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: audit-${{ matrix.id }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30
