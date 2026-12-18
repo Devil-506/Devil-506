@@ -148,6 +148,31 @@ class BrowserLab(unittest.TestCase):
             self.page.locator("#export").click()
         self.assertEqual(dl.value.suggested_filename,"capteurs.csv")
         self.assert_clean()
+    def test_movix_full_workflow(self):
+        self.visit(VERCEL["MOVIX"])
+        form=self.page.locator("form.qc-form")
+        def complete(dose):
+            expect(form.get_by_role("heading",name="Test Configuration")).to_be_visible()
+            form.get_by_role("button",name="Next",exact=True).click()
+            expect(form.get_by_role("heading",name="Measurement Results")).to_be_visible()
+            form.locator(".form-group").filter(has_text="Radiation Dose (mGy)").locator("input").fill(dose)
+            form.get_by_role("button",name="Next",exact=True).click()
+            expect(form.get_by_role("heading",name="Test Review")).to_be_visible()
+            form.get_by_role("button",name="Submit Test").click()
+        complete("0.070")
+        expect(self.page.get_by_role("heading",name="Daily QC · PASS")).to_be_visible()
+        expect(self.page.locator("tbody tr")).to_have_count(3)
+        self.page.locator("nav").get_by_role("button",name="Report",exact=True).click()
+        expect(self.page.get_by_role("button",name="Print or save PDF")).to_be_visible()
+        self.page.locator("nav").get_by_role("button",name="New Test",exact=True).click()
+        complete("0.090")
+        expect(self.page.get_by_role("heading",name="Daily QC · FAIL")).to_be_visible()
+        self.page.reload(wait_until="domcontentloaded")
+        self.page.locator("nav").get_by_role("button",name="History",exact=True).click()
+        expect(self.page.get_by_role("heading",name="Local history")).to_be_visible()
+        expect(self.page.locator("main section").get_by_role("button")).to_have_count(2)
+        self.assert_clean()
+
     def test_react_mounts(self):
         for name in ["MOVIX","SafeWatch","ConnectCare"]:
             with self.subTest(app=name):
