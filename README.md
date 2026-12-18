@@ -35,7 +35,7 @@ Chambre multicapteur simulée, firmware ESP32, extraction de caractéristiques, 
 [Code et protocole](https://github.com/Devil-506/Enose-Digital-Twin-Pro) · [Analyse interactive des erreurs](https://habib-projects-portfolio.vercel.app/labs/capteurs.html) · [Application](https://enose-pro-web.onrender.com) · [Tests](https://github.com/Devil-506/Enose-Digital-Twin-Pro/actions)
 
 ### 05 · CardioSignal AI — Traitement ECG
-Filtrage, détection QRS, intervalles RR et variabilité du rythme sur signaux synthétiques, avec étude de sensibilité à la durée d'observation.
+Filtrage, détection QRS, intervalles RR et variabilité du rythme. Benchmark annoté MIT-BIH : sensibilité **95,67 %**, valeur prédictive positive **95,59 %** sur 1 224 battements de référence (huit extraits, 16 minutes). [Résultats par enregistrement](https://github.com/Devil-506/CardioSignal-AI/blob/main/docs/recorded-ecg-2026-12-18.json). Évaluation exploratoire, sans validation clinique.
 
 [Code](https://github.com/Devil-506/CardioSignal-AI) · [Laboratoire ECG](https://habib-cardiosignal-lab.onrender.com) · [Tests](https://github.com/Devil-506/CardioSignal-AI/actions)
 
@@ -63,7 +63,7 @@ Les applications Render gratuites peuvent nécessiter un démarrage à froid. Le
 | [ECG](https://github.com/Devil-506/CardioSignal-AI) | Balanced accuracy : 97,5–100 % | 40 traces synthétiques appariées par condition |
 | [Télémétrie](https://github.com/Devil-506/Hospital-IoT-Digital-Twin) | 360/360 défauts injectés détectés | 1 440 mesures simulées |
 | [Anti-rejeu](https://github.com/Devil-506/MedSec-Lab) | 1/32 soumissions dupliquées acceptées | Test concurrent local |
-| [Durée de vie restante](https://github.com/Devil-506/MedPredict-Maintenance) | MAE 5,90–7,40 contre 26,60–27,38 pour la référence constante | Trois flottes simulées, séparation par équipement |
+| [Durée de vie restante](https://github.com/Devil-506/MedPredict-Maintenance/blob/main/docs/ablation-2026-12-18.json) | MAE moyenne par équipement : 6,41 contre 13,98 pour la référence basée sur l'âge | Trois flottes simulées, séparation par équipement |
 | [Quantification](https://github.com/Devil-506/EdgeAI-Benchmark-Lab) | 22 079 octets INT8 contre 70 037 FP32 ; latence médiane accrue | Essai CPU, pas de benchmark Raspberry Pi |
 
 **Vérification du 18 décembre 2026 :** [13 points d'accès HTTP sans authentification et tests navigateur réussis](https://github.com/Devil-506/Devil-506/actions/runs/50254710178). Les tests couvrent notamment le rendu des interfaces, la recherche DocAssist, les réglages du scanner et l'export CSV. Ils ne garantissent pas la disponibilité future ni la validation clinique.
