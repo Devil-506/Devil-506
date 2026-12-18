@@ -1,0 +1,84 @@
+name: Dependency remediation verification
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/dependency-recheck.yml'
+      - 'checks/audit_report.py'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - id: 'docassist-api'
+            repo: 'Devil-506/DocAssist'
+            ref: '8687dcbc37178407c21dda915969bbfe48b4a30e'
+            path: 'backend/requirements.txt'
+            kind: 'python'
+            python: '3.12'
+          - id: 'medvision'
+            repo: 'Devil-506/MedVision-AI'
+            ref: 'b054aa3b2cae27efc4b44c68c42b084142386d37'
+            path: 'requirements.txt'
+            kind: 'python'
+            python: '3.11'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: portfolio
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ matrix.repo }}
+          ref: ${{ matrix.ref }}
+          persist-credentials: false
+          path: target
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        if: matrix.kind == 'npm'
+        with:
+          node-version: '22'
+      - name: Run read-only dependency scan
+        env:
+          AUDIT_KIND: ${{ matrix.kind }}
+          AUDIT_PATH: ${{ matrix.path }}
+          AUDIT_ID: ${{ matrix.id }}
+          AUDIT_REF: ${{ matrix.ref }}
+        run: |
+          mkdir -p evidence
+          status=0
+          if [ "$AUDIT_KIND" = npm ]; then
+            cd "target/$(dirname "$AUDIT_PATH")"
+            npm audit --package-lock-only --ignore-scripts --json > "$GITHUB_WORKSPACE/evidence/all.json" || status=$?
+            printf '%s\n' "$status" > "$GITHUB_WORKSPACE/evidence/all.exit"
+            status=0
+            npm audit --package-lock-only --ignore-scripts --omit=dev --json > "$GITHUB_WORKSPACE/evidence/runtime.json" || status=$?
+            printf '%s\n' "$status" > "$GITHUB_WORKSPACE/evidence/runtime.exit"
+          else
+            python -m pip install pip-audit==2.9.0
+            cd target
+            python -m pip_audit -r "$AUDIT_PATH" --format json --progress-spinner off --output "$GITHUB_WORKSPACE/evidence/all.json" || status=$?
+            printf '%s\n' "$status" > "$GITHUB_WORKSPACE/evidence/all.exit"
+          fi
+      - name: Summarize findings (including incomplete scans)
+        if: always()
+        env:
+          AUDIT_KIND: ${{ matrix.kind }}
+          AUDIT_ID: ${{ matrix.id }}
+          AUDIT_REF: ${{ matrix.ref }}
+        run: python portfolio/checks/audit_report.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: audit-${{ matrix.id }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30
