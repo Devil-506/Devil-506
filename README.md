@@ -1,67 +1,86 @@
-# Habib Lahmar | Biomedical Engineering
+# Habib Lahmar — Génie biomédical | Biomedical Engineering
 
-Final-year engineering student · Innovative Health Technologies (TIS) · ISTMT, Tunis, Tunisia
+**Élève ingénieur en dernière année · Technologies innovantes de santé (TIS) · ISTMT, Tunis**
 
-**Génie biomédical · IA appliquée à la santé · Instrumentation · Systèmes embarqués**
+Je développe des prototypes de recherche et d'ingénierie à l'intersection du traitement du signal physiologique, de l'imagerie médicale, de l'instrumentation connectée et de l'intelligence artificielle. Mon objectif en Master est d'approfondir la conception et l'évaluation rigoureuse de systèmes biomédicaux intelligents.
 
-I develop research and educational prototypes at the intersection of physiological signal processing, medical imaging, connected instrumentation and software engineering.
+[**Portfolio interactif en français**](https://habib-projects-portfolio.vercel.app) · [**Projets et code source**](https://github.com/Devil-506?tab=repositories) · [**Vérification des déploiements**](https://github.com/Devil-506/Devil-506/actions/workflows/production-smoke.yml)
 
-[**Portfolio en français · live demonstrations and research evidence**](https://habib-projects-portfolio.vercel.app)
+## Projets principaux — à découvrir en priorité
 
-## Selected engineering projects
+### 01 · SafeWatch — Signaux physiologiques et IoT
+Architecture ESP32 / IMU, acquisition de mesures, React, API Express, Supabase et service d'inférence temporelle. L'expérience autonome montre comment une interruption de 300 ms à 50 Hz peut masquer un pic malgré 97 % de couverture.
 
-| Project | Technical focus | Demonstration / verification |
+[Code et architecture](https://github.com/Devil-506/safewatch) · [Expérience interactive sans compte](https://habib-projects-portfolio.vercel.app/labs/mouvement.html) · [Application](https://safewatch-kcma.vercel.app) · [Tests](https://github.com/Devil-506/safewatch/actions)
+
+*Limite : l'inférence du modèle fourni est bloquée tant que la transformation d'entraînement à 48 caractéristiques n'est pas restaurée.*
+
+### 02 · DocAssist — Intelligence documentaire locale
+Système React/TypeScript et FastAPI avec Ollama, ChromaDB, OCR, recherche documentaire, attribution des sources et contrôle des requêtes SQL. Code complet, configuration Docker et tests disponibles.
+
+[Code complet](https://github.com/Devil-506/DocAssist) · [Laboratoire public sans compte](https://habib-docassist-lab.vercel.app) · [Résultats CI](https://github.com/Devil-506/DocAssist/actions/runs/50253860249)
+
+**245 tests frontend/backend réussis**, un test ignoré, et 6 tests supplémentaires pour le laboratoire public. La démonstration utilise une recherche lexicale locale, distincte du système RAG complet.
+
+### 03 · DICOM — Imagerie et traitement numérique
+Fenêtrage CT, conversion en unités Hounsfield, analyse des régions d'intérêt et étude d'un classifieur de radiographies. Le laboratoire de seuils exploite les résultats de 624 images de test.
+
+[Code et protocole](https://github.com/Devil-506/DICOM) · [Fenêtrage interactif](https://dicom-ten.vercel.app/scanner.html) · [Analyse des seuils](https://dicom-ten.vercel.app/seuil.html) · [Tests](https://github.com/Devil-506/DICOM/actions)
+
+### 04 · E-Nose Digital Twin — Instrumentation et ML
+Chambre multicapteur simulée, firmware ESP32, extraction de caractéristiques, classification et validation groupée par sujet synthétique. Balanced accuracy de 95,8 % sur 48 essais simulés de sujets distincts du groupe d'entraînement.
+
+[Code et protocole](https://github.com/Devil-506/Enose-Digital-Twin-Pro) · [Analyse interactive des erreurs](https://habib-projects-portfolio.vercel.app/labs/capteurs.html) · [Application](https://enose-pro-web.onrender.com) · [Tests](https://github.com/Devil-506/Enose-Digital-Twin-Pro/actions)
+
+### 05 · CardioSignal AI — Traitement ECG
+Filtrage, détection QRS, intervalles RR et variabilité du rythme sur signaux synthétiques, avec étude de sensibilité à la durée d'observation.
+
+[Code](https://github.com/Devil-506/CardioSignal-AI) · [Laboratoire ECG](https://habib-cardiosignal-lab.onrender.com) · [Tests](https://github.com/Devil-506/CardioSignal-AI/actions)
+
+## Autres réalisations techniques
+
+| Projet / code | Domaine | Démonstration |
 |---|---|---|
-| [SafeWatch](https://github.com/Devil-506/safewatch) | Wearable IMU, ESP32, IoT, temporal ML | [Signal-loss lab](https://habib-projects-portfolio.vercel.app/labs/mouvement.html) · [Web application](https://safewatch-kcma.vercel.app) · [CI](https://github.com/Devil-506/safewatch/actions) |
-| [DICOM](https://github.com/Devil-506/DICOM) | CT windowing, Hounsfield units, radiograph benchmark | [Web demo](https://dicom-ten.vercel.app) · [CI](https://github.com/Devil-506/DICOM/actions) |
-| [E-Nose Digital Twin](https://github.com/Devil-506/Enose-Digital-Twin-Pro) | Sensor simulation, supervised ML, ESP32 firmware | [Error-analysis lab](https://habib-projects-portfolio.vercel.app/labs/capteurs.html) · [Web application](https://enose-pro-web.onrender.com) · [CI](https://github.com/Devil-506/Enose-Digital-Twin-Pro/actions) |
-| [CardioSignal AI](https://github.com/Devil-506/CardioSignal-AI) | ECG filtering, QRS detection, HRV | [Live ECG laboratory](https://habib-cardiosignal-lab.onrender.com) · [CI](https://github.com/Devil-506/CardioSignal-AI/actions) |
-| [MOVIX](https://github.com/Devil-506/tp-imagerie) | Radiology quality-control teaching simulator | [Live laboratory](https://habib-movix-lab.vercel.app) · [CI](https://github.com/Devil-506/tp-imagerie/actions) |
-| [DocAssist](https://github.com/Devil-506/DocAssist) | Local document intelligence, retrieval, source attribution | [Public retrieval lab](https://habib-docassist-lab.vercel.app) · [CI](https://github.com/Devil-506/DocAssist/actions) |
-| [Document retrieval benchmark](https://github.com/Devil-506/medical-ai-assistant) | French typo-robust TF-IDF benchmark | [Reproducible tests](https://github.com/Devil-506/medical-ai-assistant/actions) |
-| [ConnectCare](https://github.com/Devil-506/ai_chatbot_frontend) | React, Socket.IO, educational dialogue interface | [Web demo](https://ai-chatbot-frontend-bay.vercel.app) |
+| [MOVIX](https://github.com/Devil-506/tp-imagerie) | Contrôle qualité en radiologie | [Laboratoire](https://habib-movix-lab.vercel.app) |
+| [Hospital IoT Digital Twin](https://github.com/Devil-506/Hospital-IoT-Digital-Twin) | MQTT, télémétrie, défauts simulés | [Laboratoire](https://habib-hospital-iot-lab.onrender.com) |
+| [BioRobotics Simulator](https://github.com/Devil-506/BioRobotics-Simulator) | Cinématique, PID, logique floue | [Laboratoire](https://habib-biorobotics-lab.onrender.com) |
+| [MedPredict Maintenance](https://github.com/Devil-506/MedPredict-Maintenance) | Maintenance prédictive, RUL | [Laboratoire](https://habib-medpredict-lab.onrender.com) |
+| [MedSec Lab](https://github.com/Devil-506/MedSec-Lab) | Authentification, anti-rejeu | [Laboratoire](https://habib-medsec-lab.onrender.com) |
+| [MedVision AI](https://github.com/Devil-506/MedVision-AI) | Vision et évaluation de modèles | [Tests](https://github.com/Devil-506/MedVision-AI/actions) |
+| [EdgeAI Benchmark Lab](https://github.com/Devil-506/EdgeAI-Benchmark-Lab) | Quantification et latence CPU | [Tests](https://github.com/Devil-506/EdgeAI-Benchmark-Lab/actions) |
+| [HealthData Interoperability](https://github.com/Devil-506/HealthData-Interoperability) | FHIR, échanges de données synthétiques | [Tests](https://github.com/Devil-506/HealthData-Interoperability/actions) |
+| [Recherche documentaire biomédicale](https://github.com/Devil-506/medical-ai-assistant) | TF-IDF, robustesse aux fautes | [Résultats](https://github.com/Devil-506/medical-ai-assistant/blob/main/results.json) |
+| [ConnectCare](https://github.com/Devil-506/ai_chatbot_frontend) | Interface de dialogue, Socket.IO | [Application](https://ai-chatbot-frontend-bay.vercel.app) |
 
-## Experimental evidence
+Les applications Render gratuites peuvent nécessiter un démarrage à froid. Les expériences autonomes SafeWatch, DICOM, E-Nose et DocAssist ne nécessitent pas de backend.
 
-| Experiment | Observed result | Scope |
+## Résultats expérimentaux et reproductibilité
+
+| Expérience | Résultat observé | Périmètre |
 |---|---|---|
-| ECG window sensitivity | 100% to 97.5% balanced accuracy, 20 s vs 8 s | 40 paired synthetic traces per condition |
-| Hospital telemetry | 360/360 injected fault samples detected | 1,440 simulated readings |
-| Replay protection | 1 of 32 concurrent duplicate submissions accepted | Local receiver test |
-| Equipment remaining life | MAE 5.90–7.40 vs constant baseline 26.60–27.38 time steps | Three simulated fleets, device-level holdout |
-| Edge inference | INT8 weights 22,079 vs FP32 70,037 bytes; median latency increased | Single CPU trial; not a Raspberry Pi benchmark |
+| [ECG](https://github.com/Devil-506/CardioSignal-AI) | Balanced accuracy : 97,5–100 % | 40 traces synthétiques appariées par condition |
+| [Télémétrie](https://github.com/Devil-506/Hospital-IoT-Digital-Twin) | 360/360 défauts injectés détectés | 1 440 mesures simulées |
+| [Anti-rejeu](https://github.com/Devil-506/MedSec-Lab) | 1/32 soumissions dupliquées acceptées | Test concurrent local |
+| [Durée de vie restante](https://github.com/Devil-506/MedPredict-Maintenance) | MAE 5,90–7,40 contre 26,60–27,38 pour la référence constante | Trois flottes simulées, séparation par équipement |
+| [Quantification](https://github.com/Devil-506/EdgeAI-Benchmark-Lab) | 22 079 octets INT8 contre 70 037 FP32 ; latence médiane accrue | Essai CPU, pas de benchmark Raspberry Pi |
 
-Each result is linked to its implementation and validation report in the corresponding repository. These experiments are not clinical performance claims.
+**Vérification du 18 décembre 2026 :** [13 points d'accès HTTP sans authentification et tests navigateur réussis](https://github.com/Devil-506/Devil-506/actions/runs/50254710178). Les tests couvrent notamment le rendu des interfaces, la recherche DocAssist, les réglages du scanner et l'export CSV. Ils ne garantissent pas la disponibilité future ni la validation clinique.
 
-## Cloud-hosted engineering laboratories
+## Travail collaboratif et projet de recherche
 
-| Laboratory | Interactive application | Source |
-|---|---|---|
-| Hospital telemetry | [Open dashboard](https://habib-hospital-iot-lab.onrender.com) | [Code](https://github.com/Devil-506/Hospital-IoT-Digital-Twin) |
-| Robotics and control | [Open dashboard](https://habib-biorobotics-lab.onrender.com) | [Code](https://github.com/Devil-506/BioRobotics-Simulator) |
-| Secure telemetry | [Open dashboard](https://habib-medsec-lab.onrender.com) | [Code](https://github.com/Devil-506/MedSec-Lab) |
-| Predictive maintenance | [Open dashboard](https://habib-medpredict-lab.onrender.com) | [Code](https://github.com/Devil-506/MedPredict-Maintenance) |
+**UniFix** — plateforme de maintenance universitaire, rôles étudiant/technicien, Node.js, PostgreSQL et applications mobiles. Travail collaboratif avec Sarra Bellakhal et Olfa Boutiti ; dépôts d'équipe privés.
 
-Render free-tier applications may need time to wake up. All laboratories use synthetic data; do not submit patient information.
+**NeuroGuard — proposition de PFE** — étude des signaux EEG, ECG, SpO₂ et hémodynamiques et des modèles temporels embarqués pour suivre des facteurs associés aux troubles cognitifs postopératoires. Évaluation au niveau patient, mesures de latence et revue spécialisée à réaliser.
 
-## Additional engineering laboratories
+## Compétences techniques
 
-[Hospital IoT](https://github.com/Devil-506/Hospital-IoT-Digital-Twin) · [Medical vision](https://github.com/Devil-506/MedVision-AI) · [Edge AI](https://github.com/Devil-506/EdgeAI-Benchmark-Lab) · [Security](https://github.com/Devil-506/MedSec-Lab) · [Biorobotics](https://github.com/Devil-506/BioRobotics-Simulator) · [Predictive maintenance](https://github.com/Devil-506/MedPredict-Maintenance) · [FHIR interoperability](https://github.com/Devil-506/HealthData-Interoperability)
+- **Signal et imagerie :** Python, NumPy, SciPy, traitement ECG, fenêtrage CT/DICOM, MATLAB.
+- **IA et données :** scikit-learn, Keras, recherche documentaire, Ollama, ChromaDB, SQL.
+- **Instrumentation et embarqué :** ESP32, IMU, MQTT, systèmes connectés, simulation.
+- **Génie logiciel :** React, TypeScript, FastAPI, Node.js, Docker, GitHub Actions, tests automatisés.
 
-## Collaborative work and research direction
+## Cadre scientifique
 
-**UniFix** — university maintenance management, role-based workflows, Node.js and PostgreSQL. Collaborative project with Sarra Bellakhal and Olfa Boutiti; source repositories remain private.
+Prototypes pédagogiques et de recherche, non validés cliniquement. Les résultats synthétiques et les benchmarks sont identifiés comme tels. Ne soumettez aucune donnée personnelle de santé et ne prenez aucune décision médicale à partir de ces démonstrations.
 
-**NeuroGuard (proposed final-year research)** — investigation of intraoperative physiological signals (EEG, ECG, SpO₂ and hemodynamics) and embedded temporal models for monitoring factors associated with postoperative cognitive disorders. Patient-level evaluation, latency benchmarking and specialist review are planned, not completed.
-
-## Engineering evidence and limitations
-
-- Automated tests and reproducible experiments are linked above.
-- DocAssist's complete local application is published in its own repository; the public sandbox uses deterministic lexical retrieval over sample policies and does not run Ollama.
-- SafeWatch rejects incompatible inference features; its original training transformation must be recovered before model predictions are enabled.
-- E-Nose includes simulated data; physical sensor performance requires separate validation.
-- Medical prototypes are educational/research systems, not clinically validated diagnostic devices.
-
-## À propos
-
-Élève ingénieur en dernière année à l’ISTMT, je souhaite approfondir le traitement du signal biomédical, l’intelligence artificielle et les systèmes de santé connectés dans le cadre d’un Master. Mes projets privilégient la reproductibilité, la sécurité des données et l’évaluation expérimentale.
+*English: final-year biomedical engineering student interested in physiological signal processing, medical imaging, embedded AI and connected health systems. The projects above provide source code, reproducible experiments and explicit limitations.*
