@@ -12,9 +12,9 @@ I develop research and educational prototypes at the intersection of physiologic
 
 | Project | Technical focus | Demonstration / verification |
 |---|---|---|
-| [SafeWatch](https://github.com/Devil-506/safewatch) | Wearable IMU, ESP32, IoT, temporal ML | [Web application](https://safewatch-kcma.vercel.app) · [CI](https://github.com/Devil-506/safewatch/actions) |
+| [SafeWatch](https://github.com/Devil-506/safewatch) | Wearable IMU, ESP32, IoT, temporal ML | [Signal-loss lab](https://habib-projects-portfolio.vercel.app/labs/mouvement.html) · [Web application](https://safewatch-kcma.vercel.app) · [CI](https://github.com/Devil-506/safewatch/actions) |
 | [DICOM](https://github.com/Devil-506/DICOM) | CT windowing, Hounsfield units, radiograph benchmark | [Web demo](https://dicom-ten.vercel.app) · [CI](https://github.com/Devil-506/DICOM/actions) |
-| [E-Nose Digital Twin](https://github.com/Devil-506/Enose-Digital-Twin-Pro) | Sensor simulation, supervised ML, ESP32 firmware | [Web application](https://enose-pro-web.onrender.com) · [CI](https://github.com/Devil-506/Enose-Digital-Twin-Pro/actions) |
+| [E-Nose Digital Twin](https://github.com/Devil-506/Enose-Digital-Twin-Pro) | Sensor simulation, supervised ML, ESP32 firmware | [Error-analysis lab](https://habib-projects-portfolio.vercel.app/labs/capteurs.html) · [Web application](https://enose-pro-web.onrender.com) · [CI](https://github.com/Devil-506/Enose-Digital-Twin-Pro/actions) |
 | [CardioSignal AI](https://github.com/Devil-506/CardioSignal-AI) | ECG filtering, QRS detection, HRV | [Live ECG laboratory](https://habib-cardiosignal-lab.onrender.com) · [CI](https://github.com/Devil-506/CardioSignal-AI/actions) |
 | [MOVIX](https://github.com/Devil-506/tp-imagerie) | Radiology quality-control teaching simulator | [Live laboratory](https://habib-movix-lab.vercel.app) · [CI](https://github.com/Devil-506/tp-imagerie/actions) |
 | [DocAssist](https://github.com/Devil-506/DocAssist) | Local document intelligence, retrieval, source attribution | [Public retrieval lab](https://habib-docassist-lab.vercel.app) · [CI](https://github.com/Devil-506/DocAssist/actions) |
