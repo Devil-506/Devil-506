@@ -52,7 +52,7 @@ Filtrage, détection QRS, intervalles RR et variabilité du rythme. Benchmark an
 | [EdgeAI Benchmark Lab](https://github.com/Devil-506/EdgeAI-Benchmark-Lab) | Quantification et latence CPU | [FP32/INT8 : précision, taille et latence](https://github.com/Devil-506/EdgeAI-Benchmark-Lab/blob/main/docs/public-benchmark-2026-12-18.json) |
 | [HealthData Interoperability](https://github.com/Devil-506/HealthData-Interoperability) | FHIR, échanges de données synthétiques | [Tests](https://github.com/Devil-506/HealthData-Interoperability/actions) |
 | [Recherche documentaire biomédicale](https://github.com/Devil-506/medical-ai-assistant) | TF-IDF, robustesse aux fautes | [Résultats](https://github.com/Devil-506/medical-ai-assistant/blob/main/results.json) |
-| [ConnectCare](https://github.com/Devil-506/ai_chatbot_frontend) | Interface de dialogue, Socket.IO | [Application](https://ai-chatbot-frontend-bay.vercel.app) |
+| [ConnectCare](https://github.com/Devil-506/ai_chatbot_frontend) | Interface de dialogue, Socket.IO | [Application](https://ai-chatbot-frontend-bay.vercel.app/?demo) |
 
 Les applications Render gratuites peuvent nécessiter un démarrage à froid. Les expériences autonomes SafeWatch, DICOM, E-Nose et DocAssist ne nécessitent pas de backend.
 
