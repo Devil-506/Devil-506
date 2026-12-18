@@ -116,6 +116,38 @@ class BrowserLab(unittest.TestCase):
         self.page.locator("#reset").click()
         expect(self.page.locator("#setting")).to_have_value("43")
         self.assert_clean()
+    def test_connectcare_demo(self):
+        self.visit(VERCEL["ConnectCare"]+"/?demo")
+        self.page.get_by_role("button",name="Ouvrir le chat").click()
+        self.page.get_by_role("button",name="Vocabulaire").click()
+        expect(self.page.get_by_text("Exemple fictif · ECG signifie",exact=False)).to_be_visible()
+        expect(self.page.get_by_role("textbox",name="Message fictif")).to_be_enabled()
+        self.page.get_by_role("textbox",name="Message fictif").fill("Exemple fictif")
+        self.page.get_by_role("button",name="Envoyer").click()
+        expect(self.page.get_by_text("Démo locale · Message reçu.",exact=False)).to_be_visible()
+        self.assert_clean()
+    def test_signal_loss_demo(self):
+        self.visit(VERCEL["Portfolio"]+"/labs/mouvement.html")
+        before=self.page.locator("#metrics").inner_text()
+        self.page.locator("#setting").evaluate("(e)=>{e.value=0;e.dispatchEvent(new Event('input',{bubbles:true}));}")
+        self.assertNotEqual(before,self.page.locator("#metrics").inner_text())
+        self.page.locator("#reset").click()
+        expect(self.page.locator("#setting")).to_have_value("300")
+        with self.page.expect_download() as dl:
+            self.page.locator("#export").click()
+        self.assertEqual(dl.value.suggested_filename,"mouvement.csv")
+        self.assert_clean()
+    def test_enose_error_demo(self):
+        self.visit(VERCEL["Portfolio"]+"/labs/capteurs.html")
+        before=self.page.locator("#metrics").inner_text()
+        self.page.locator("#setting").select_option("0")
+        self.assertNotEqual(before,self.page.locator("#metrics").inner_text())
+        self.page.locator("#reset").click()
+        expect(self.page.locator("#setting")).to_have_value("2")
+        with self.page.expect_download() as dl:
+            self.page.locator("#export").click()
+        self.assertEqual(dl.value.suggested_filename,"capteurs.csv")
+        self.assert_clean()
     def test_react_mounts(self):
         for name in ["MOVIX","SafeWatch","ConnectCare"]:
             with self.subTest(app=name):
