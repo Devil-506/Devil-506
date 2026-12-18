@@ -20,9 +20,9 @@ Architecture ESP32 / IMU, acquisition de mesures, React, API Express, Supabase e
 ### 02 · DocAssist — Intelligence documentaire locale
 Système React/TypeScript et FastAPI avec Ollama, ChromaDB, OCR, recherche documentaire, attribution des sources et contrôle des requêtes SQL. Code complet, configuration Docker et tests disponibles.
 
-[Code complet](https://github.com/Devil-506/DocAssist) · [Laboratoire public sans compte](https://habib-docassist-lab.vercel.app) · [Résultats CI](https://github.com/Devil-506/DocAssist/actions/runs/50253860249)
+[Code complet](https://github.com/Devil-506/DocAssist) · [Laboratoire public sans compte](https://habib-docassist-lab.vercel.app) · [Résultats CI](https://github.com/Devil-506/DocAssist/actions/runs/50264664643)
 
-**245 tests frontend/backend réussis**, un test ignoré, et 6 tests supplémentaires pour le laboratoire public. La démonstration utilise une recherche lexicale locale, distincte du système RAG complet.
+**259 tests frontend/backend réussis**, un test ignoré, et 6 tests supplémentaires pour le laboratoire public. La démonstration utilise une recherche lexicale locale, distincte du système RAG complet.
 
 ### 03 · DICOM — Imagerie et traitement numérique
 Fenêtrage CT, conversion en unités Hounsfield, analyse des régions d'intérêt et étude d'un classifieur de radiographies. Le laboratoire de seuils exploite les résultats de 624 images de test.
@@ -48,7 +48,7 @@ Filtrage, détection QRS, intervalles RR et variabilité du rythme sur signaux s
 | [BioRobotics Simulator](https://github.com/Devil-506/BioRobotics-Simulator) | Cinématique, PID, logique floue | [Laboratoire](https://habib-biorobotics-lab.onrender.com) |
 | [MedPredict Maintenance](https://github.com/Devil-506/MedPredict-Maintenance) | Maintenance prédictive, RUL | [Laboratoire](https://habib-medpredict-lab.onrender.com) |
 | [MedSec Lab](https://github.com/Devil-506/MedSec-Lab) | Authentification, anti-rejeu | [Laboratoire](https://habib-medsec-lab.onrender.com) |
-| [MedVision AI](https://github.com/Devil-506/MedVision-AI) | CNN, Grad-CAM, BreastMNIST | [Résultats réels : 60,34 % balanced accuracy](https://github.com/Devil-506/MedVision-AI/blob/main/docs/public-benchmark-2026-12-18.json) |
+| [MedVision AI](https://github.com/Devil-506/MedVision-AI) | CNN, Grad-CAM, BreastMNIST | [Comparaison CNN : 60,34 → 81,14 % (exploratoire)](https://github.com/Devil-506/MedVision-AI/blob/main/docs/spatial-comparison-2026-12-18.json) |
 | [EdgeAI Benchmark Lab](https://github.com/Devil-506/EdgeAI-Benchmark-Lab) | Quantification et latence CPU | [FP32/INT8 : précision, taille et latence](https://github.com/Devil-506/EdgeAI-Benchmark-Lab/blob/main/docs/public-benchmark-2026-12-18.json) |
 | [HealthData Interoperability](https://github.com/Devil-506/HealthData-Interoperability) | FHIR, échanges de données synthétiques | [Tests](https://github.com/Devil-506/HealthData-Interoperability/actions) |
 | [Recherche documentaire biomédicale](https://github.com/Devil-506/medical-ai-assistant) | TF-IDF, robustesse aux fautes | [Résultats](https://github.com/Devil-506/medical-ai-assistant/blob/main/results.json) |
