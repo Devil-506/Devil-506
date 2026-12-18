@@ -13,6 +13,8 @@ Architecture ESP32 / IMU, acquisition de mesures, React, API Express, Supabase e
 
 [Code et architecture](https://github.com/Devil-506/safewatch) · [Expérience interactive sans compte](https://habib-projects-portfolio.vercel.app/labs/mouvement.html) · [Application](https://safewatch-kcma.vercel.app) · [Tests](https://github.com/Devil-506/safewatch/actions)
 
+**Benchmark sur signaux inertiels réels :** 84,52 % de balanced accuracy sur 2 947 fenêtres de neuf participants indépendants (UCI HAR, six activités quotidiennes). [Protocole et résultats](https://github.com/Devil-506/safewatch/tree/main/research) · [Exécution CI](https://github.com/Devil-506/safewatch/actions/runs/50263060930). Ce benchmark ne valide ni les chutes ni les crises Alzheimer.
+
 *Limite : l'inférence du modèle fourni est bloquée tant que la transformation d'entraînement à 48 caractéristiques n'est pas restaurée.*
 
 ### 02 · DocAssist — Intelligence documentaire locale
